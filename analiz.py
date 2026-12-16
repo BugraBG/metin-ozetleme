@@ -103,3 +103,43 @@ for _, r in o.iterrows():
 (S / "ornek_ozetler.md").write_text("\n".join(satirlar), encoding="utf-8")
 
 print("\nGrafikler ve tablo sonuclar/ klasörüne yazıldı.")
+
+
+# ---------------------------------------------------------------- haber bazında karşılaştırma
+# Ortalamalar tek başına yanıltabilir. Aynı haber üzerinde teknikleri ikişer ikişer karşılaştırıp
+# hangisinin kaç haberde daha yüksek ROUGE-1 aldığını sayarız ("kazanma sayısı").
+genis = df.pivot(index="id", columns="teknik", values="rouge1")
+ciftler = [("few_shot", "zero_shot"), ("yapilandirilmis", "zero_shot"), ("few_shot", "yapilandirilmis")]
+satirlar = ["# Haber bazında karşılaştırma (ROUGE-1)\n",
+            f"Toplam {len(genis)} haber. Her satırda: A tekniği kaç haberde B'den yüksek / eşit / düşük ROUGE-1 aldı.\n",
+            "| A | B | A daha iyi | Eşit | B daha iyi |", "|---|---|---|---|---|"]
+for a, b in ciftler:
+    if a in genis and b in genis:
+        fark = genis[a] - genis[b]
+        satirlar.append(f"| {ADLAR[a]} | {ADLAR[b]} | {(fark > 0).sum()} | {(fark == 0).sum()} | {(fark < 0).sum()} |")
+satirlar.append("\n## Teknik başına ROUGE-1 dağılımı\n")
+satirlar.append("| Teknik | Ortalama | Std. sapma | En düşük | En yüksek |")
+satirlar.append("|---|---|---|---|---|")
+for t in sira:
+    s = df[df.teknik == t].rouge1
+    satirlar.append(f"| {ADLAR[t]} | {s.mean():.3f} | {s.std():.3f} | {s.min():.3f} | {s.max():.3f} |")
+(S / "karsilastirma.md").write_text("\n".join(satirlar), encoding="utf-8")
+print("\n" + "\n".join(satirlar))
+
+# ---------------------------------------------------------------- en kötü özetler
+# Örnek ödevdeki "Model nerede yanılıyor?" bölümünün karşılığı: her teknikte ROUGE-1'i en düşük
+# özet ve hakemin tam puan vermediği (sadakat veya kapsam < 5) özetler.
+satirlar = ["# En kötü özetler\n"]
+for t in sira:
+    r = df[df.teknik == t].sort_values("rouge1").iloc[0]
+    satirlar += [f"## {ADLAR[t]}: en düşük ROUGE-1 ({r.rouge1:.3f})\n", f"**Haber:** {r.baslik}\n",
+                 f"**Referans:** {r.referans}\n", f"**Model özeti ({r.ozet_kelime} kelime):** {r.ozet}\n"]
+    if hakemli:
+        satirlar.append(f"**Hakem:** sadakat {r.sadakat}, kapsam {r.kapsam}. {r.gerekce}\n")
+if hakemli:
+    sorunlu = df[(df.sadakat < 5) | (df.kapsam < 4)].sort_values(["sadakat", "kapsam"])
+    satirlar.append(f"## Hakemin sadakat < 5 veya kapsam < 4 verdiği özetler ({len(sorunlu)} adet)\n")
+    for _, r in sorunlu.iterrows():
+        satirlar.append(f"- **{ADLAR[r.teknik]}** · {r.baslik} · sadakat {r.sadakat}, kapsam {r.kapsam}: {r.gerekce}")
+(S / "en_kotu_ozetler.md").write_text("\n".join(satirlar), encoding="utf-8")
+print(f"\nen_kotu_ozetler.md yazıldı.")

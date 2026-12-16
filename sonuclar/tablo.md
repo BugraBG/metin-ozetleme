@@ -1,0 +1,4 @@
+                 rouge1  rouge2  rougeL  rouge1_kok  sadakat  kapsam  akicilik  kisalik  hakem_ort  ozet_kelime  sikistirma  sure_sn  giris_token  cikti_token
+Zero-shot         0.113   0.038   0.081       0.145    4.967   5.000       5.0      4.9      4.967      126.500       0.287    5.210     1029.267      278.367
+Few-shot          0.251   0.114   0.215       0.304    4.967   4.633       5.0      5.0      4.900       26.667       0.061    4.998     1912.267       59.133
+Yapılandırılmış   0.205   0.068   0.177       0.277    5.000   4.333       5.0      5.0      4.833       24.433       0.057    6.064     1158.267       51.667

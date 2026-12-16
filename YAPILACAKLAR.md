@@ -10,10 +10,10 @@ GitHub'da bu dosyadaki kutular tıklanarak işaretlenebilir.
 - [x] Değerlendirme: Türkçe ROUGE + F5 kök, LLM-hakem, sıkıştırma oranı
 - [x] Web arayüzü (3 renk, Schibsted Grotesk + Newsreader)
 - [x] GitHub deposu ve ilk yükleme
-- [ ] Deneyin tamamlanması (30 haber × 3 teknik = 90 özet)
-- [ ] `analiz.py`: son tablo ve grafikler
-- [ ] "En kötü özetler" analizi (örnek ödevdeki "Model nerede yanılıyor?" slaytının karşılığı)
-- [ ] Deney sonuçlarını depoya gönderme
+- [x] Deneyin tamamlanması (30 haber × 3 teknik = 90 özet)
+- [x] `analiz.py`: son tablo ve grafikler
+- [x] "En kötü özetler" analizi (örnek ödevdeki "Model nerede yanılıyor?" slaytının karşılığı)
+- [x] Deney sonuçlarını depoya gönderme
 
 ## 2. Ekip
 - [ ] Gökhan'ı depoya collaborator olarak ekleme (Settings → Collaborators)
