@@ -4,6 +4,24 @@ Bu dosya, sunumu hazırlayan kişi (ve kullandığı yapay zekâ asistanı) içi
 Depodaki kod ve `sonuclar/` klasörü asıl kaynaktır; buradaki sayılar oradan alınmıştır.
 **Slayta yazılan her sayı `sonuclar/tablo.csv` veya `sonuclar/karsilastirma.md` ile aynı olmalı. Sayı uydurmayın, yuvarlarken Türkçe ondalık virgül kullanın.**
 
+## İş bölümü
+
+- **Gökhan:** proje sunumu (`sunum/` klasörüne) + 2 sayfalık PDF rapor (`rapor/` klasörüne)
+- **Buğra:** kütüphaneler / kod sunumu (`sunum/` klasörüne)
+
+## Rapor biçimi (yönergeden, kesin kurallar)
+
+- **En fazla 2 sayfa**, A4, 11 punto, 1,15 satır aralığı. **Ayrı kapak sayfası yok.** Teslim PDF.
+- En üstte: **Rapor başlığı** (projenin tam adı) ve kimlik bilgileri: Ders: EBLG463 – Yapay Zeka ve Makine Öğrenimi ·
+  Öğrenci(ler): Ad Soyad – Öğrenci Numarası · Ders Sorumlusu: Dr. Savaş Ünsal · Sunum Tarihi · Rapor Teslim Tarihi
+- 5 bölüm, bu sırayla: **1. Amaç ve Problem Tanımı · 2. Veri Seti ve Yöntem · 3. Uygulama ve Bulgular** (tablo/grafik) ·
+  **4. Sonuç ve Değerlendirme** (yorum, sınırlılıklar, öneriler) · **5. Kaynaklar**
+- Örnek teslim bu iskeleti kullanmış: başlık bloğu, bölümlerde kalın alt başlıklar ("Veri seti:", "Yöntem ve seçim gerekçesi:"),
+  bir sonuç tablosu ("Tablo 1"), yan yana grafikler ("Şekil 1 (a)(b)(c)"), maddeli sınırlılıklar, numaralı kaynakça ve
+  son kaynak olarak yapay zekâ kullanım beyanı.
+- Rapor için uygun görseller: Tablo 1 = yukarıdaki sonuç tablosu; Şekil 1 = `grafik_rouge.png` + `grafik_uzunluk.png`
+  (2 sayfaya sığması için en fazla 2 grafik önerilir).
+
 ## Hocadan istenenler
 
 - Ders: EBLG463 Yapay Zekâ ve Makine Öğrenimi, Dr. Savaş Ünsal. Proje: "Üretken Yapay Zekâ ile Metin Özetleme",

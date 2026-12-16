@@ -24,13 +24,13 @@ GitHub'da bu dosyadaki kutular tıklanarak işaretlenebilir.
 - [x] Web arayüzünün ekran görüntüleri (`ekran_goruntuleri/`)
 - [x] Grafikler ve analizler (`sonuclar/`)
 
-## 4. Sunumlar (Gökhan → `sunum/`)
-- [ ] Proje sunumu (.pptx)
-- [ ] Kütüphaneler/kod sunumu (.pptx)
+## 4. Sunumlar (→ `sunum/`)
+- [ ] Proje sunumu (.pptx) — Gökhan
+- [ ] Kütüphaneler/kod sunumu (.pptx) — Buğra
 - [ ] Son slaytta GitHub linki
 - [ ] Yapay zekâ kullanım beyanı slaytı
 
-## 5. Rapor (en fazla 2 sayfa PDF)
+## 5. Rapor (en fazla 2 sayfa PDF) — Gökhan (→ `rapor/`)
 - [ ] Başlık ve kimlik bilgileri (ders, öğrenciler + numaralar, ders sorumlusu, tarihler)
 - [ ] 1. Amaç ve problem tanımı
 - [ ] 2. Veri seti ve yöntem
