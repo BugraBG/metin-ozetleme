@@ -151,7 +151,6 @@ def yeni_slayt(baslik, notlar, vurgu_kelime=None, koyu=False):
          renk=CIZGI if koyu else SOLUK, ad="Alt bilgi")
     yazi(s, 11.7, 7.0, 1.03, 0.3, str(SAYAC[0]), boyut=10, renk=CIZGI if koyu else SOLUK,
          hiza=PP_ALIGN.RIGHT, ad="Sayfa numarası")
-    s.notes_slide.notes_text_frame.text = notlar
     return s
 
 
@@ -246,9 +245,6 @@ yazi(s, 0.9, 3.35, 11.5, 0.6, "Üretken Yapay Zekâ ile Metin Özetleme: projeni
 yazi(s, 0.9, 5.2, 11.5, 1.2, ["Buğra Gökburun  ·  Gökhan Çınar   (Grup 7 VakitsizAI)",
                               "Dr. Savaş Ünsal  |  github.com/BugraBG/metin-ozetleme"],
      boyut=15, renk=CIZGI, paragraf_sonra=6)
-s.notes_slide.notes_text_frame.text = (
-    "Bu sunumda projenin kodunu anlatıyoruz: hangi kütüphaneyi neden kullandık ve her dosya ne yapıyor. "
-    "Projenin kendisi (problem, yöntem, sonuçlar) ayrı proje sunumunda. Tüm kod GitHub'da.")
 
 # ------------------------------------------------------------------ 2. proje yapısı
 
