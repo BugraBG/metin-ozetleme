@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Özetle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<style>
+  /* Tasarım kuralları: web/DESIGN.md — yalnızca 3 renk (60-30-10) */
+  :root {
+    --kagit: #F4F6F9;      /* %60 baskın */
+    --sayfa: #FFFFFF;      /* baskın rengin açık tonu: yazı alanları */
+    --murekkep: #1C2D5A;   /* %30 ikincil */
+    --fosfor: #FFD84A;     /* %10 vurgu */
+    --soluk: rgba(28, 45, 90, .7);
+    --cizgi: rgba(28, 45, 90, .16);
+    --ton-zero: #1C2D5A; --ton-few: #727D9A; --ton-yap: #B3BAC9;
+    --arayuz: "Schibsted Grotesk", "Segoe UI", sans-serif;
+    --okuma: "Newsreader", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--kagit); color: var(--murekkep); font: 15px/1.5 var(--arayuz); }
+  button { font: inherit; color: inherit; }
+
+  /* ---------- başlık ---------- */
+  header { border-bottom: 2px solid var(--murekkep); }
+  .ust { max-width: 1180px; margin: 0 auto; padding: 18px 28px 0; display: flex; align-items: flex-end; gap: 40px; }
+  .marka { font-weight: 800; font-size: 26px; letter-spacing: -.6px; padding-bottom: 12px; }
+  .marka span { box-shadow: inset 0 -.38em 0 var(--fosfor); }   /* fosforlu kalem çizgisi */
+  nav { display: flex; gap: 28px; }
+  nav button { background: none; border: 0; padding: 0 0 12px; cursor: pointer; font-weight: 600; color: var(--soluk);
+               border-bottom: 4px solid transparent; margin-bottom: -2px; }
+  nav button.aktif { color: var(--murekkep); border-color: var(--murekkep); }
+  .ust .model { margin-left: auto; padding-bottom: 14px; font-size: 13px; color: var(--soluk); }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 72px; }
+  .gizli { display: none !important; }
+  h1 { font-weight: 800; font-size: 34px; line-height: 1.12; letter-spacing: -.8px; margin: 0 0 8px; max-width: 760px; }
+  .giris { color: var(--soluk); max-width: 680px; margin: 0 0 28px; font-size: 16px; }
+
+  /* ---------- masa: haber | ayarlar ---------- */
+  .masa { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 0; border: 2px solid var(--murekkep); background: var(--sayfa); }
+  .haber { padding: 0; border-right: 2px solid var(--murekkep); display: flex; flex-direction: column; }
+  .haber-ust { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--cizgi); font-weight: 600; }
+  .haber-ust small { font-weight: 400; color: var(--soluk); }
+  textarea { width: 100%; border: 0; outline: 0; resize: vertical; padding: 16px 18px; background: transparent;
+             font: 17px/1.6 var(--okuma); color: var(--murekkep); }
+  #metin { min-height: 260px; flex: 1; }
+  textarea::placeholder { color: var(--soluk); font-style: italic; }
+  .ref-baslik { padding: 10px 18px 0; border-top: 1px solid var(--cizgi); font-weight: 600; font-size: 14px; }
+  .ref-baslik small { font-weight: 400; color: var(--soluk); }
+  #referans { min-height: 64px; font-size: 16px; }
+
+  .ayar { padding: 18px; display: flex; flex-direction: column; gap: 22px; }
+  .ayar h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+  .secenek { display: flex; align-items: center; gap: 10px; padding: 7px 0; cursor: pointer; border-bottom: 1px solid var(--cizgi); }
+  .secenek:last-child { border-bottom: 0; }
+  .secenek input { accent-color: var(--murekkep); width: 16px; height: 16px; margin: 0; }
+  .ton { width: 14px; height: 14px; flex: none; }
+  .secenek small { display: block; color: var(--soluk); font-size: 12.5px; }
+  .ozetle { margin-top: auto; background: var(--fosfor); border: 2px solid var(--murekkep); padding: 12px; font-weight: 800;
+            font-size: 17px; cursor: pointer; }
+  .ozetle:disabled { background: var(--sayfa); color: var(--soluk); border-color: var(--cizgi); cursor: default; }
+  .ikincil { background: none; border: 2px solid var(--murekkep); padding: 8px 12px; font-weight: 600; cursor: pointer; }
+
+  /* ---------- sonuçlar: satır satır ---------- */
+  .sonuclar { margin-top: 36px; }
+  .sonuclar-ust { display: flex; align-items: baseline; gap: 16px; border-bottom: 2px solid var(--murekkep); padding-bottom: 8px; }
+  .sonuclar-ust h2 { margin: 0; font-size: 22px; font-weight: 800; }
+  .sonuclar-ust p { margin: 0; color: var(--soluk); }
+  .aciklama-isaret { margin-left: auto; font-size: 13px; color: var(--soluk); }
+  .aciklama-isaret mark { background: var(--fosfor); color: var(--murekkep); padding: 0 3px; }
+  .satir { display: grid; grid-template-columns: 170px minmax(0, 1fr) 250px; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--cizgi); }
+  .satir .ad { font-weight: 800; font-size: 16px; display: flex; gap: 10px; align-items: flex-start; }
+  .satir .ad .ton { margin-top: 4px; }
+  .ad small { display: block; font-weight: 400; font-size: 12.5px; color: var(--soluk); }
+  .ozet { font: 18px/1.6 var(--okuma); margin: 0; white-space: pre-line; }
+  .ozet mark { background: var(--fosfor); color: var(--murekkep); padding: 0 1px; }
+  .hakem-not { margin: 10px 0 0; font-size: 14px; color: var(--soluk); }
+  .hakem-not strong { color: var(--murekkep); font-weight: 600; }
+  .uyari { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; border-left: 4px solid var(--murekkep); padding-left: 8px; }
+  table.olc { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.olc td { padding: 3px 0; }
+  table.olc td:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  table.olc tr.ayrac td { border-top: 1px solid var(--cizgi); padding-top: 7px; }
+  .cubuk { width: 70px; height: 5px; background: var(--cizgi); display: inline-block; vertical-align: middle; margin-right: 8px; }
+  .cubuk i { display: block; height: 100%; background: var(--murekkep); }
+  .bekliyor { color: var(--soluk); font-style: italic; font-family: var(--okuma); font-size: 17px; }
+
+  /* ---------- deney sonuçları ---------- */
+  .tablo-sar { border: 2px solid var(--murekkep); background: var(--sayfa); overflow: auto; }
+  table.buyuk { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  table.buyuk th, table.buyuk td { padding: 12px 16px; text-align: right; border-bottom: 1px solid var(--cizgi); white-space: nowrap; }
+  table.buyuk th:first-child, table.buyuk td:first-child { text-align: left; }
+  table.buyuk thead th { font-weight: 600; border-bottom: 2px solid var(--murekkep); }
+  table.buyuk thead tr.grup th { border-bottom: 1px solid var(--cizgi); color: var(--soluk); font-weight: 400; font-size: 13px; text-align: center; }
+  table.buyuk td.en-iyi span { background: var(--fosfor); padding: 1px 4px; font-weight: 800; }
+  .bulgular { font: 18px/1.6 var(--okuma); max-width: 760px; padding-left: 22px; margin: 0 0 32px; }
+  .bulgular li { margin-bottom: 8px; }
+  .grafikler { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+  .grafikler figure { margin: 0; }
+  .grafikler img { width: 100%; display: block; border: 1px solid var(--cizgi); background: var(--sayfa); }
+  .grafikler figcaption { font-size: 13px; color: var(--soluk); margin-top: 6px; }
+  h2.bolum { font-size: 22px; font-weight: 800; margin: 36px 0 12px; }
+
+  /* ---------- yöntem ---------- */
+  .prompt { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--cizgi); }
+  .prompt h3 { margin: 0; font-size: 17px; font-weight: 800; display: flex; gap: 10px; }
+  .prompt h3 .ton { margin-top: 5px; }
+  .prompt p { margin: 6px 0 0; color: var(--soluk); font-size: 14px; }
+  .prompt pre { max-height: 340px; overflow: auto; margin: 0; white-space: pre-wrap; font: 15.5px/1.6 var(--okuma); background: var(--sayfa); border-left: 4px solid var(--murekkep); padding: 14px 18px; }
+  .prompt pre .yer { background: var(--fosfor); }
+  .olcut-liste { font-size: 15px; max-width: 820px; }
+  .olcut-liste dt { font-weight: 800; margin-top: 14px; }
+  .olcut-liste dd { margin: 2px 0 0; color: var(--soluk); }
+
+  footer { max-width: 1180px; margin: 0 auto; padding: 18px 28px 40px; border-top: 2px solid var(--murekkep); font-size: 13px; color: var(--soluk); }
+
+  @media (max-width: 900px) {
+    .masa { grid-template-columns: 1fr; } .haber { border-right: 0; border-bottom: 2px solid var(--murekkep); }
+    .satir, .prompt { grid-template-columns: 1fr; gap: 10px; } .grafikler { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="ust">
+    <div class="marka"><span>Özet</span>le</div>
+    <nav>
+      <button class="aktif" data-sayfa="dene">Özetle</button>
+      <button data-sayfa="deney">Deney sonuçları</button>
+      <button data-sayfa="yontem">Yöntem</button>
+    </nav>
+    <div class="model" id="model">gemini-2.5-flash</div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= ÖZETLE ================= -->
+  <section id="dene">
+    <h1>Bir haberi üç farklı talimatla özetleyin, hangisinin daha iyi olduğunu ölçün.</h1>
+    <p class="giris">Aynı dil modeli her seferinde başka bir prompt ile çalışır. Referans özet verirseniz, ortak kelimeler fosforlu kalemle işaretlenir ve ROUGE hesaplanır.</p>
+
+    <div class="masa">
+      <div class="haber">
+        <div class="haber-ust">Haber metni <small id="sayac">0 kelime</small></div>
+        <textarea id="metin" placeholder="Özetlenecek metni buraya yapıştırın ya da sağdan veri setinden bir haber getirin."></textarea>
+        <div class="ref-baslik">Referans özet <small>isteğe bağlı, insan yazımı</small></div>
+        <textarea id="referans" placeholder="Varsa insan yazımı özeti buraya yazın."></textarea>
+      </div>
+      <div class="ayar">
+        <button class="ikincil" id="ornekGetir">Veri setinden haber getir</button>
+        <div>
+          <h3>Prompt teknikleri</h3>
+          <label class="secenek"><input type="checkbox" value="zero_shot" checked><span class="ton" style="background:var(--ton-zero)"></span><span>Zero-shot<small>Yalnızca "özetle"</small></span></label>
+          <label class="secenek"><input type="checkbox" value="few_shot" checked><span class="ton" style="background:var(--ton-few)"></span><span>Few-shot<small>2 örnek özet gösterilir</small></span></label>
+          <label class="secenek"><input type="checkbox" value="yapilandirilmis" checked><span class="ton" style="background:var(--ton-yap)"></span><span>Yapılandırılmış<small>Rol, kurallar, 35 kelime sınırı</small></span></label>
+        </div>
+        <div>
+          <h3>Değerlendirme</h3>
+          <label class="secenek"><input type="checkbox" id="hakem" checked><span>LLM-hakem ile puanla<small>Sadakat, kapsam, akıcılık, kısalık</small></span></label>
+        </div>
+        <button class="ozetle" id="gonder" disabled>Özetle</button>
+      </div>
+    </div>
+
+    <div class="sonuclar gizli" id="sonuclar">
+      <div class="sonuclar-ust">
+        <h2>Özetler</h2><p id="sonucNot"></p>
+        <span class="aciklama-isaret gizli" id="isaretNot"><mark>işaretli</mark> kelimeler referans özette de geçiyor</span>
+      </div>
+      <div id="satirlar"></div>
+    </div>
+  </section>
+
+  <!-- ================= DENEY ================= -->
+  <section id="deney" class="gizli">
+    <h1>30 haber, 3 prompt tekniği: hangisi daha iyi özetliyor?</h1>
+    <p class="giris">XL-Sum Türkçe test kümesinden rastgele seçilen 300–900 kelimelik BBC Türkçe haberleri. Değerler ortalamadır; her sütunda en iyi değer fosforlu kalemle işaretlidir.</p>
+    <ul class="bulgular" id="bulgular"></ul>
+    <div class="tablo-sar"><table class="buyuk" id="tablo"></table></div>
+    <div class="grafikler">
+      <figure><img src="/sonuclar/grafik_rouge.png" alt="ROUGE karşılaştırması"><figcaption>ROUGE F1: referans özetle kelime örtüşmesi</figcaption></figure>
+      <figure><img src="/sonuclar/grafik_hakem.png" alt="LLM-hakem puanları"><figcaption>LLM-hakem puanları (1–5)</figcaption></figure>
+      <figure><img src="/sonuclar/grafik_uzunluk.png" alt="Özet uzunlukları"><figcaption>Özet uzunluklarının dağılımı, insan yazımı referansla birlikte</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ================= YÖNTEM ================= -->
+  <section id="yontem" class="gizli">
+    <h1>Model eğitilmedi, yalnızca talimat değişti.</h1>
+    <p class="giris">Prompt engineering: aynı modelden farklı sonuç almak için talimatı tasarlamak. Aşağıdakiler modele giden gerçek promptlardır; <span style="background:var(--fosfor)">işaretli</span> yere haber metni gelir.</p>
+    <div id="promptlar"></div>
+    <h2 class="bolum">Değerlendirme ölçütleri</h2>
+    <dl class="olcut-liste">
+      <dt>ROUGE-1, ROUGE-2, ROUGE-L</dt>
+      <dd>Model özeti ile insan yazımı referans arasındaki ortak kelime, ortak kelime ikilisi ve en uzun ortak dizi. 0–1 arası F1 değeri.</dd>
+      <dt>ROUGE-1 (F5 kök)</dt>
+      <dd>Türkçe eklemeli olduğu için kelimelerin ilk 5 harfiyle hesaplanır: "seçimde" ve "seçimler" ikisi de "seçim" sayılır.</dd>
+      <dt>LLM-hakem</dt>
+      <dd>Ayrı bir model çağrısı, özeti yalnızca haber metnine bakarak sadakat, kapsam, akıcılık ve kısalık açısından 1–5 arası puanlar.</dd>
+      <dt>Sıkıştırma oranı</dt>
+      <dd>Özetin kelime sayısı bölü haberin kelime sayısı.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>Veri: XL-Sum Türkçe (Hasan vd., 2021). Model: Google Gemini. EBLG463 Yapay Zekâ ve Makine Öğrenimi, Bonus Final Projesi, Grup 7 VakitsizAI.</footer>
+
+<script>
+const TEKNIK = {
+  zero_shot:       { ad: "Zero-shot",       ton: "var(--ton-zero)", not: "Örneksiz" },
+  few_shot:        { ad: "Few-shot",        ton: "var(--ton-few)",  not: "2 örnekli" },
+  yapilandirilmis: { ad: "Yapılandırılmış", ton: "var(--ton-yap)",  not: "Rol ve kurallar" },
+};
+const TASLAK = location.protocol === "file:" || location.search.includes("taslak");
+const $ = s => document.querySelector(s);
+const kacis = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const sayi = (v, b = 2) => Number(v).toLocaleString("tr-TR", { minimumFractionDigits: b, maximumFractionDigits: b });
+
+async function api(yol, govde) {
+  const r = await fetch(yol, govde ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(govde) } : undefined);
+  const j = await r.json();
+  if (!r.ok || j.hata) throw new Error(j.hata || r.statusText);
+  return j;
+}
+
+// ---------- sekmeler
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("aktif", x === b));
+  ["dene", "deney", "yontem"].forEach(id => $("#" + id).classList.toggle("gizli", id !== b.dataset.sayfa));
+  if (b.dataset.sayfa === "deney") deneyYukle();
+  if (b.dataset.sayfa === "yontem") yontemYukle();
+});
+
+// ---------- Türkçe kelime ayırma (degerlendirme.py ile aynı mantık)
+const kucult = s => s.replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase();
+const kelimeler = s => kucult(s).match(/[\p{L}\p{N}]+/gu) || [];
+const kok = k => k.slice(0, 5);
+
+// Bağlaç ve edatlar işaretlenmez: her metinde geçtikleri için örtüşme bilgisi taşımazlar.
+const DOLGU = new Set("ve ile bir bu şu o da de ki için gibi daha çok en ama fakat ancak veya ya olarak olan olduğu olduğunu üzere göre kadar sonra önce ise mi mı her hem yani diye".split(" "));
+
+function isaretle(ozet, referans) {
+  const refKok = referans ? new Set(kelimeler(referans).filter(k => !DOLGU.has(k)).map(kok)) : null;
+  let h = kacis(ozet);
+  if (refKok) h = h.replace(/[\p{L}\p{N}]+/gu, k => {
+    const kk = kucult(k);
+    return k.length > 2 && !DOLGU.has(kk) && refKok.has(kok(kk)) ? `<mark>${k}</mark>` : k;
+  });
+  // Modelin Markdown çıktısı: **kalın** ve satır başındaki * / - madde işaretleri
+  return h.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/^\s*[*-]\s+/gm, "• ");
+}
+
+// ---------- giriş
+const sayaci = () => { const n = kelimeler($("#metin").value).length; $("#sayac").textContent = n + " kelime"; $("#gonder").disabled = n < 20; };
+$("#metin").oninput = sayaci;
+$("#ornekGetir").onclick = async () => {
+  const h = TASLAK ? ORNEK.haber : await api("/api/ornek");
+  $("#metin").value = h.metin; $("#referans").value = h.referans; sayaci();
+};
+
+// ---------- özetle
+$("#gonder").onclick = async () => {
+  const secili = [...document.querySelectorAll(".ayar input[value]:checked")].map(i => i.value);
+  if (!secili.length) return;
+  const metin = $("#metin").value, referans = $("#referans").value.trim(), hakem = $("#hakem").checked;
+  $("#sonuclar").classList.remove("gizli");
+  $("#isaretNot").classList.toggle("gizli", !referans);
+  $("#sonucNot").textContent = `${kelimeler(metin).length} kelimelik haber, ${secili.length} teknik`;
+  $("#satirlar").innerHTML = secili.map(t => `<div class="satir" id="s-${t}">${adHTML(t)}<p class="bekliyor">Özetleniyor…</p><div></div></div>`).join("");
+  $("#gonder").disabled = true;
+  for (const t of secili) {           // sırayla: ücretsiz kotada aynı anda çok istek atmamak için
+    try {
+      const s = TASLAK ? await new Promise(r => setTimeout(() => r(ORNEK.sonuc[t]), 600))
+                       : await api("/api/ozetle", { metin, referans, teknik: t, hakem });
+      $("#s-" + t).outerHTML = satirHTML(t, s, referans);
+    } catch (e) {
+      $("#s-" + t + " .bekliyor").textContent = "Hata: " + e.message;
+    }
+  }
+  $("#gonder").disabled = false;
+};
+
+const adHTML = t => `<div class="ad"><span class="ton" style="background:${TEKNIK[t].ton}"></span><div>${TEKNIK[t].ad}<small>${TEKNIK[t].not}</small></div></div>`;
+
+function satirHTML(t, s, referans) {
+  const cubuk = v => `<span class="cubuk"><i style="width:${v * 20}%"></i></span>${v}`;
+  const r = s.rouge, h = s.hakem;
+  return `<div class="satir" id="s-${t}">
+    ${adHTML(t)}
+    <div>
+      <p class="ozet">${isaretle(s.ozet, referans)}</p>
+      ${s.ozet_kelime > 60 ? `<span class="uyari">${s.ozet_kelime} kelime: özet değil, rapor gibi</span>` : ""}
+      ${h ? `<p class="hakem-not"><strong>Hakem:</strong> ${kacis(h.gerekce)}</p>` : ""}
+    </div>
+    <table class="olc">
+      ${h ? `<tr><td>Sadakat</td><td>${cubuk(h.sadakat)}</td></tr><tr><td>Kapsam</td><td>${cubuk(h.kapsam)}</td></tr>
+             <tr><td>Akıcılık</td><td>${cubuk(h.akicilik)}</td></tr><tr><td>Kısalık</td><td>${cubuk(h.kisalik)}</td></tr>` : ""}
+      ${r ? `<tr class="ayrac"><td>ROUGE-1</td><td>${sayi(r.rouge1)}</td></tr><tr><td>ROUGE-L</td><td>${sayi(r.rougeL)}</td></tr>
+             <tr><td>ROUGE-1 (kök)</td><td>${sayi(r.rouge1_kok)}</td></tr>` : ""}
+      <tr class="ayrac"><td>Uzunluk</td><td>${s.ozet_kelime} kelime</td></tr>
+      <tr><td>Sıkıştırma</td><td>%${sayi(s.sikistirma * 100, 1)}</td></tr>
+      <tr><td>Süre</td><td>${sayi(s.sure_sn, 1)} sn</td></tr>
+    </table>
+  </div>`;
+}
+
+// ---------- deney sonuçları
+let deneyHazir = false;
+async function deneyYukle() {
+  if (deneyHazir) return;
+  let d;
+  try { d = TASLAK ? ORNEK.deney : await api("/api/deney"); }
+  catch (e) { $("#bulgular").innerHTML = `<li>Deney sonuçları henüz yok: ${kacis(e.message)}</li>`; return; }
+  deneyHazir = true;
+  const sut = [["rouge1","ROUGE-1",1,"r"],["rouge2","ROUGE-2",1,"r"],["rougeL","ROUGE-L",1,"r"],["rouge1_kok","R-1 kök",1,"r"],
+               ["sadakat","Sadakat",1,"h"],["kapsam","Kapsam",1,"h"],["hakem_ort","Ortalama",1,"h"],
+               ["ozet_kelime","Kelime",0,"d"],["sure_sn","Süre (sn)",-1,"d"]].filter(s => s[0] in d.satirlar[0]);
+  const enIyi = {};
+  sut.forEach(([k,, y]) => { if (y) { const v = d.satirlar.map(r => r[k]); enIyi[k] = y > 0 ? Math.max(...v) : Math.min(...v); } });
+  const grup = g => sut.filter(s => s[3] === g).length;
+  $("#tablo").innerHTML = `<thead><tr class="grup"><th></th><th colspan="${grup("r")}">Referansa göre (ROUGE F1)</th>
+      <th colspan="${grup("h")}">LLM-hakem (1–5)</th><th colspan="${grup("d")}">Diğer</th></tr>
+    <tr><th>Teknik</th>${sut.map(s => `<th>${s[1]}</th>`).join("")}</tr></thead><tbody>` +
+    d.satirlar.map(r => `<tr><td>${adHTML(r.teknik).replace('class="ad"', 'class="ad" style="font-size:15px"')}</td>` +
+      sut.map(([k,, y]) => { const v = sayi(r[k], k === "ozet_kelime" ? 0 : k.startsWith("rouge") ? 3 : 2);
+                            return `<td class="${y && r[k] === enIyi[k] ? "en-iyi" : ""}"><span>${v}</span></td>`; }).join("") + "</tr>").join("") + "</tbody>";
+  $("#bulgular").innerHTML = d.bulgular.map(b => `<li>${b}</li>`).join("");
+}
+
+// ---------- yöntem
+let yontemHazir = false;
+async function yontemYukle() {
+  if (yontemHazir) return; yontemHazir = true;
+  const p = TASLAK ? ORNEK.promptlar : await api("/api/yontem");
+  $("#promptlar").innerHTML = Object.keys(TEKNIK).map(t => `<div class="prompt">
+      <div><h3><span class="ton" style="background:${TEKNIK[t].ton}"></span>${TEKNIK[t].ad}</h3><p>${kacis(p[t].aciklama)}</p></div>
+      <pre>${kacis(p[t].metin).replace("{METIN}", '<span class="yer">[haber metni]</span>')}</pre></div>`).join("");
+}
+
+// ---------- taslak modu için örnek veriler (deneme çalıştırmasından)
+const ORNEK = {
+  haber: { metin: "Venezuela'da Devlet Başkanı Nicolás Maduro'nun anayasayı yeniden yazmak üzere oluşturduğu 545 üyeli Kurucu Meclis, protestolar ve uluslararası tepkiler arasında başkent Caracas'ta toplandı. Meclis'e doğru yürümek isteyen muhaliflere polis göz yaşartıcı gazla müdahale etti. Kurucu Meclis başkanlığına eski Dışişleri Bakanı Delcy Rodriguez seçildi. Seçim sistemini organize eden Smartmatic şirketi, katılımın en az 1 milyon fazla gösterildiğini iddia etti. ABD, AB ve bazı Latin Amerika ülkeleri meclisi kınadı.",
+           referans: "Venezuela'da yeni bir anayasa yapması amacıyla geçen hafta seçilen Kurucu Meclis, tartışmalara ve protestolara rağmen toplandı." },
+  sonuc: {
+    zero_shot: { ozet: "Metne göre Venezuela'da yaşanan gelişmeler şu şekilde özetlenebilir:\n• Kurucu Meclis ve Görevi: Devlet Başkanı Maduro, 1999 anayasasını yeniden yazmak üzere 545 üyeli yeni bir Kurucu Meclis oluşturdu.\n• Protestolar ve Çatışmalar: Meclisin toplanması sırasında Caracas'ta protestolar düzenlendi.\n• Uluslararası Tepkiler: ABD, AB, Vatikan ve bazı Latin Amerika ülkeleri meclisi kınadı.",
+                 ozet_kelime: 214, sikistirma: .38, sure_sn: 2.4, rouge: { rouge1: .10, rougeL: .07, rouge1_kok: .12 },
+                 hakem: { sadakat: 5, kapsam: 5, akicilik: 4, kisalik: 2, gerekce: "Bilgiler doğru ve kapsamlı, ancak özet olmaktan çok madde madde bir rapor; gereğinden uzun." } },
+    few_shot: { ozet: "Venezuela'da muhalefetin ve uluslararası toplumun tepkilerine rağmen, anayasayı yeniden yazmakla görevlendirilen tartışmalı Kurucu Meclis protestolar eşliğinde göreve başladı.",
+                ozet_kelime: 21, sikistirma: .037, sure_sn: 1.8, rouge: { rouge1: .33, rougeL: .22, rouge1_kok: .50 },
+                hakem: { sadakat: 5, kapsam: 4, akicilik: 5, kisalik: 5, gerekce: "Ana olayı tek cümlede doğru veriyor; seçim usulsüzlüğü iddiası eksik." } },
+    yapilandirilmis: { ozet: "Venezuela'nın başkenti Caracas'ta yeni Kurucu Meclis toplanırken, Meclis'e doğru yürümek isteyen muhaliflere polis göz yaşartıcı gazla müdahale etti ve eski dışişleri bakanı Delcy Rodriguez meclis başkanı oldu.",
+                ozet_kelime: 30, sikistirma: .053, sure_sn: 2.0, rouge: { rouge1: .21, rougeL: .21, rouge1_kok: .26 },
+                hakem: { sadakat: 5, kapsam: 4, akicilik: 5, kisalik: 5, gerekce: "Kurallara uygun ve doğru; olayın amacı (anayasa) yerine ayrıntılara odaklanmış." } },
+  },
+  deney: {
+    satirlar: [
+      { teknik: "zero_shot", rouge1: .11, rouge2: .03, rougeL: .08, rouge1_kok: .14, sadakat: 4.9, kapsam: 4.8, hakem_ort: 4.0, ozet_kelime: 190, sure_sn: 2.6 },
+      { teknik: "few_shot", rouge1: .29, rouge2: .11, rougeL: .22, rouge1_kok: .41, sadakat: 4.8, kapsam: 4.1, hakem_ort: 4.6, ozet_kelime: 23, sure_sn: 1.9 },
+      { teknik: "yapilandirilmis", rouge1: .24, rouge2: .08, rougeL: .19, rouge1_kok: .33, sadakat: 4.9, kapsam: 4.2, hakem_ort: 4.7, ozet_kelime: 31, sure_sn: 2.0 },
+    ],
+    bulgular: ["(Taslak, örnek değerler.) Few-shot, referansa en yakın özetleri üretti.", "Zero-shot özetleri ortalama 190 kelime: model \"özetle\" talimatını rapor yazmak gibi yorumluyor."],
+  },
+  promptlar: {
+    zero_shot: { aciklama: "Örnek ve kural yok.", metin: "Aşağıdaki metni özetle.\n\nMetin:\n{METIN}" },
+    few_shot: { aciklama: "Doğrulama kümesinden 2 haber ve özeti.", metin: "Aşağıda haber metinleri ve özetleri var. Son metni de aynı şekilde özetle.\n\n### Örnek 1 …\n### Örnek 2 …\n### Özetlenecek metin\nMetin:\n{METIN}\nÖzet:" },
+    yapilandirilmis: { aciklama: "Sistem talimatında rol, mesajda kurallar.", metin: "[Sistem] Sen deneyimli bir haber editörüsün…\n\nKurallar:\n1. Özet 1 veya 2 cümle olsun, toplam en fazla 35 kelime.\n…\nHaber:\n{METIN}" },
+  },
+};
+</script>
+</body>
+</html>

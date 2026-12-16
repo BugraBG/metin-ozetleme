@@ -1,0 +1,12 @@
+# Gizli: API anahtarı
+.env
+
+# Yerel ortam ve önbellek
+.venv/
+__pycache__/
+
+# Veri seti indirilerek elde edilir (veri_indir.py)
+veri/
+
+# Çalışma günlüğü
+sonuclar/deney_log.txt

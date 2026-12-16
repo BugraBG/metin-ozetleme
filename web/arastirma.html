@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Renk ve yazı tipi adayları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Literata:opsz,wght@7..72,400;7..72,600&family=Familjen+Grotesk:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Onest:wght@400;600;800&family=Spectral:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 32px 40px 80px; background: #fff; color: #111; font: 15px/1.5 system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 40px 0 12px; border-bottom: 1px solid #ddd; padding-bottom: 6px; }
+  .not { color: #555; max-width: 900px; }
+  .paletler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .palet { border: 1px solid #ddd; }
+  .palet h3 { margin: 0; padding: 10px 14px; font-size: 15px; }
+  .oran { display: flex; height: 46px; }
+  .oran div { display: flex; align-items: end; padding: 4px 6px; font-size: 11px; }
+  .ornek { padding: 18px; }
+  .ornek .baslik { font: 800 24px/1.15 "Schibsted Grotesk"; margin: 0 0 8px; }
+  .ornek .govde { font: 16px/1.55 "Newsreader"; margin: 0 0 12px; }
+  .ornek mark { padding: 0 2px; }
+  .ornek button { font: 600 14px "Schibsted Grotesk"; border: 0; padding: 9px 16px; cursor: pointer; }
+  .kontrast { font-size: 12px; padding: 8px 14px 12px; color: #444; border-top: 1px solid #eee; }
+  .kontrast b.ok { color: #186A3B; } .kontrast b.no { color: #A61B1B; }
+  .esler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .es { border: 1px solid #ddd; padding: 18px; }
+  .es .ad { font-size: 12px; color: #666; margin-bottom: 10px; }
+  .es .b { font-size: 30px; line-height: 1.1; margin: 0 0 10px; }
+  .es .g { font-size: 17px; line-height: 1.6; margin: 0 0 10px; }
+  .es .u { font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Renk ve yazı tipi adayları</h1>
+<p class="not">Her palet 60-30-10 kuralına göre: <b>%60 baskın</b> (zemin), <b>%30 ikincil</b> (yazı, gezinme, yapılar), <b>%10 vurgu</b> (yalnızca eylem ve işaretleme). Renkler ürünün malzemesinden türetildi: haber kâğıdı, editörün kalemi, fosforlu kalem. Kontrast değerleri WCAG ölçütüne göre hesaplanır (gövde metni için en az 4.5).</p>
+
+<h2>1 · Renk paletleri</h2>
+<div class="paletler" id="paletler"></div>
+
+<h2>2 · Yazı tipi eşleşmeleri (arayüz + okuma metni)</h2>
+<div class="esler">
+  <div class="es">
+    <div class="ad">A · Schibsted Grotesk + Newsreader</div>
+    <p class="b" style="font-family:'Schibsted Grotesk';font-weight:800">Kurucu Meclis, protestolara rağmen toplandı</p>
+    <p class="g" style="font-family:Newsreader">Venezuela'da yeni anayasayı yazmak için seçilen meclis, başkent Caracas'taki gösterilerin gölgesinde ilk oturumunu yaptı. ğüşıöç İĞÜŞÖÇ</p>
+    <div class="u" style="font-family:'Schibsted Grotesk'">Few-shot · ROUGE-1 0,33 · 21 kelime · Hakem 4,75</div>
+  </div>
+  <div class="es">
+    <div class="ad">B · Schibsted Grotesk + Literata</div>
+    <p class="b" style="font-family:'Schibsted Grotesk';font-weight:800">Kurucu Meclis, protestolara rağmen toplandı</p>
+    <p class="g" style="font-family:Literata">Venezuela'da yeni anayasayı yazmak için seçilen meclis, başkent Caracas'taki gösterilerin gölgesinde ilk oturumunu yaptı. ğüşıöç İĞÜŞÖÇ</p>
+    <div class="u" style="font-family:'Schibsted Grotesk'">Few-shot · ROUGE-1 0,33 · 21 kelime · Hakem 4,75</div>
+  </div>
+  <div class="es">
+    <div class="ad">C · Familjen Grotesk + Source Serif 4</div>
+    <p class="b" style="font-family:'Familjen Grotesk';font-weight:700">Kurucu Meclis, protestolara rağmen toplandı</p>
+    <p class="g" style="font-family:'Source Serif 4'">Venezuela'da yeni anayasayı yazmak için seçilen meclis, başkent Caracas'taki gösterilerin gölgesinde ilk oturumunu yaptı. ğüşıöç İĞÜŞÖÇ</p>
+    <div class="u" style="font-family:'Familjen Grotesk'">Few-shot · ROUGE-1 0,33 · 21 kelime · Hakem 4,75</div>
+  </div>
+</div>
+
+<script>
+const PALETLER = [
+  { ad: "A · Fosforlu kalem", n: "Mavi tükenmez mürekkebi + fosforlu sarı. Sarı yalnızca referansla örtüşen kelimelerin altını çizer ve ana butonda kullanılır.",
+    b: "#F4F6F9", i: "#1C2D5A", v: "#FFD84A", vYazi: "#1C2D5A" },
+  { ad: "B · Redaktör kalemi", n: "Beyaz sayfa + koyu kurşun gri + düzeltme kırmızısı (editörün kırmızı kalemi). Kırmızı yalnızca eylem ve uyarıda.",
+    b: "#FFFFFF", i: "#2B2F36", v: "#D7263D", vYazi: "#FFFFFF" },
+  { ad: "C · Pembe fosforlu", n: "Açık gri-yeşil kâğıt + şişe yeşili + pembe fosforlu kalem. Pembe işaretleme ve ana buton.",
+    b: "#EDF1EE", i: "#173A30", v: "#FF6FAE", vYazi: "#173A30" },
+];
+// WCAG göreli parlaklık ve kontrast oranı
+const lum = h => { const c = [1,3,5].map(i => parseInt(h.substr(i,2),16)/255).map(v => v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4);
+                   return .2126*c[0] + .7152*c[1] + .0722*c[2]; };
+const kon = (a,b) => { const [x,y] = [lum(a),lum(b)].sort((p,q)=>q-p); return (x+.05)/(y+.05); };
+const etiket = r => `<b class="${r >= 4.5 ? "ok" : "no"}">${r.toFixed(1)}</b>`;
+document.getElementById("paletler").innerHTML = PALETLER.map(p => `
+  <div class="palet">
+    <h3>${p.ad}</h3>
+    <div class="oran">
+      <div style="flex:60;background:${p.b};color:${p.i}">%60 ${p.b}</div>
+      <div style="flex:30;background:${p.i};color:${p.b}">%30 ${p.i}</div>
+      <div style="flex:10;background:${p.v};color:${p.vYazi}">%10</div>
+    </div>
+    <div class="ornek" style="background:${p.b};color:${p.i}">
+      <p class="baslik">Kurucu Meclis toplandı</p>
+      <p class="govde">Venezuela'da <mark style="background:${p.v};color:${p.vYazi}">Kurucu Meclis</mark>, tartışmalara ve <mark style="background:${p.v};color:${p.vYazi}">protestolara rağmen</mark> ilk oturumunu yaptı.</p>
+      <button style="background:${p.v};color:${p.vYazi}">Özetle</button>
+      <button style="background:transparent;color:${p.i};box-shadow:inset 0 0 0 2px ${p.i}">Örnek haber</button>
+    </div>
+    <div class="kontrast">${p.n}<br>Yazı / zemin: ${etiket(kon(p.i,p.b))} · Buton yazısı / vurgu: ${etiket(kon(p.vYazi,p.v))} · Vurgu / zemin: ${kon(p.v,p.b).toFixed(1)}</div>
+  </div>`).join("");
+</script>
+</body>
+</html>
