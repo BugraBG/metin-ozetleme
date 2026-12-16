@@ -16,7 +16,7 @@ GitHub'da bu dosyadaki kutular tıklanarak işaretlenebilir.
 - [x] Deney sonuçlarını depoya gönderme
 
 ## 2. Ekip
-- [ ] Gökhan'ı depoya collaborator olarak ekleme (Settings → Collaborators)
+- [x] Gökhan'ı depoya collaborator olarak ekleme (Settings → Collaborators)
 - [ ] Gökhan'ın daveti kabul edip depoyu çekmesi ve arayüzü çalıştırması
 
 ## 3. Sunum malzemesi (Buğra hazırlar → `sunum_malzemesi/`)
