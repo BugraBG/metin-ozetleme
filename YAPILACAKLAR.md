@@ -26,7 +26,7 @@ GitHub'da bu dosyadaki kutular tıklanarak işaretlenebilir.
 
 ## 4. Sunumlar (→ `sunum/`)
 - [ ] Proje sunumu (.pptx) — Gökhan
-- [ ] Kütüphaneler/kod sunumu (.pptx) — Buğra
+- [x] Kütüphaneler/kod sunumu (.pptx) — Buğra (`sunum/kod_sunumu.pptx`, betik: `sunum/kod_sunumu_olustur.py`)
 - [ ] Son slaytta GitHub linki
 - [ ] Yapay zekâ kullanım beyanı slaytı
 
