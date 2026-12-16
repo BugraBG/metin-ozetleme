@@ -80,8 +80,8 @@ def deney_ozeti():
     bulgular.append(f"Referansa en yakın özetleri {ad[en_rouge]} üretti (ROUGE-1 {tr(ort.rouge1[en_rouge])}); "
                     f"en uzak olanı {ad[en_az]} ({tr(ort.rouge1[en_az])}).")
     bulgular.append("Ortalama özet uzunlukları: " + ", ".join(
-        f"{ad[t]} {ort.ozet_kelime[t]:.0f}" for t in ort.index)
-        + f" kelime; insan yazımı referans {df.drop_duplicates('id').referans.map(kelime_sayisi).mean():.0f} kelime.")
+        f"{ad[t]} {tr(ort.ozet_kelime[t], 1)}" for t in ort.index)
+        + f" kelime; insan yazımı referans {tr(df.drop_duplicates('id').referans.map(kelime_sayisi).mean(), 1)} kelime.")
     artis = (ort.rouge1_kok / ort.rouge1 - 1).mean() * 100
     bulgular.append(f"F5 kökle hesaplanan ROUGE-1, düz ROUGE-1'den ortalama %{artis:.0f} yüksek: "
                     "Türkçede ekler yüzünden düz ROUGE örtüşmeyi kaçırıyor.")

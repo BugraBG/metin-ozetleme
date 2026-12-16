@@ -19,11 +19,10 @@ GitHub'da bu dosyadaki kutular tıklanarak işaretlenebilir.
 - [x] Gökhan'ı depoya collaborator olarak ekleme (Settings → Collaborators)
 - [ ] Gökhan'ın daveti kabul edip depoyu çekmesi ve arayüzü çalıştırması
 
-## 3. Sunum malzemesi (Buğra hazırlar → `sunum_malzemesi/`)
-- [ ] Proje sunumu için slayt akışı (12 slayt, örnek ödevdeki yapı)
-- [ ] Kütüphaneler/kod sunumu için içerik (kütüphane ve dosyalar, gerçek satır numaralarıyla)
-- [ ] Web arayüzünün ekran görüntüleri (3 sekme)
-- [ ] Grafikler ve örnek özetler
+## 3. Sunum malzemesi (Buğra → `sunum_malzemesi/`)
+- [x] `SUNUM_ICIN.md`: Gökhan'ın Claude'u için bağlam (örnek ödevin yapısı, sonuçlar, sınırlılıklar, stil, yapay zekâ beyanı)
+- [x] Web arayüzünün ekran görüntüleri (`ekran_goruntuleri/`)
+- [x] Grafikler ve analizler (`sonuclar/`)
 
 ## 4. Sunumlar (Gökhan → `sunum/`)
 - [ ] Proje sunumu (.pptx)

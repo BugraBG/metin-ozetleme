@@ -327,7 +327,7 @@ async function deneyYukle() {
       <th colspan="${grup("h")}">LLM-hakem (1–5)</th><th colspan="${grup("d")}">Diğer</th></tr>
     <tr><th>Teknik</th>${sut.map(s => `<th>${s[1]}</th>`).join("")}</tr></thead><tbody>` +
     d.satirlar.map(r => `<tr><td>${adHTML(r.teknik).replace('class="ad"', 'class="ad" style="font-size:15px"')}</td>` +
-      sut.map(([k,, y]) => { const v = sayi(r[k], k === "ozet_kelime" ? 0 : k.startsWith("rouge") ? 3 : 2);
+      sut.map(([k,, y]) => { const v = sayi(r[k], k === "ozet_kelime" ? 1 : k.startsWith("rouge") ? 3 : 2);
                             return `<td class="${y && r[k] === enIyi[k] ? "en-iyi" : ""}"><span>${v}</span></td>`; }).join("") + "</tr>").join("") + "</tbody>";
   $("#bulgular").innerHTML = d.bulgular.map(b => `<li>${b}</li>`).join("");
 }
