@@ -1,6 +1,6 @@
 # Üretken Yapay Zekâ ile Metin Özetleme
 
-EBLG463 – Yapay Zekâ ve Makine Öğrenimi · Bonus Final Projesi · Grup 7 VakitsizAI
+EBLG463 – Yapay Zeka ve Makine Öğrenimi · Bonus Final Projesi · Grup 7 VakitsizAI
 (Buğra Gökburun, Gökhan Çınar) · Ders sorumlusu: Dr. Savaş Ünsal
 
 Uzun Türkçe haber metinlerini bir büyük dil modeli (Google Gemini) ile özetleyen ve

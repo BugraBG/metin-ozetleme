@@ -237,7 +237,7 @@ def ok(slayt, x, y, w=0.35):
 s = prs.slides.add_slide(BOS)
 SAYAC[0] += 1
 zemin(s, MUREKKEP)
-yazi(s, 0.9, 1.6, 11.5, 0.5, "EBLG463 Yapay Zekâ ve Makine Öğrenimi  |  Bonus Final Projesi", boyut=14, renk=CIZGI)
+yazi(s, 0.9, 1.6, 11.5, 0.5, "EBLG463 Yapay Zeka ve Makine Öğrenimi  |  Bonus Final Projesi", boyut=14, renk=CIZGI)
 yazi(s, 0.9, 2.2, 11.5, 1.2, [[("Kod", {"vurgu": True, "renk": MUREKKEP}), (" ve kütüphaneler", {})]],
      boyut=54, kalin=True, yt=BASLIK_YT, renk=KAGIT)
 yazi(s, 0.9, 3.35, 11.5, 0.6, "Üretken Yapay Zekâ ile Metin Özetleme: projenin her dosyası ve her kütüphanesi",

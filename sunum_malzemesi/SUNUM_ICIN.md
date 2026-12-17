@@ -24,7 +24,7 @@ Depodaki kod ve `sonuclar/` klasörü asıl kaynaktır; buradaki sayılar oradan
 
 ## Hocadan istenenler
 
-- Ders: EBLG463 Yapay Zekâ ve Makine Öğrenimi, Dr. Savaş Ünsal. Proje: "Üretken Yapay Zekâ ile Metin Özetleme",
+- Ders: EBLG463 Yapay Zeka ve Makine Öğrenimi, Dr. Savaş Ünsal. Proje: "Üretken Yapay Zekâ ile Metin Özetleme",
   yöntem: LLM / Prompt Engineering, beklenen çıktı: uzun metni özetleyen ve çıktısını değerlendiren uygulama.
 - Grup 7 VakitsizAI: Buğra Gökburun (20222013249), Gökhan Çınar (20222013225).
 - Teslim: **18 Aralık 2026 Cuma**. Sınıfta sunum yapılmayacak, dosyalar hocaya gönderilecek.
