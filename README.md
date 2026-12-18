@@ -19,6 +19,14 @@ LLM-hakem puanı (sadakat, kapsam, akıcılık, kısalık; 1–5) ve sıkıştı
 **Veri:** XL-Sum Türkçe (BBC Türkçe haberleri + insan yazımı özetler). Test kümesinden
 300–900 kelimelik 30 haber (tohum = 42). Few-shot örnekleri ayrı doğrulama kümesinden alınır.
 
+## Teslim belgeleri
+
+| Belge | Dosya |
+|---|---|
+| Proje raporu (2 sayfa, PDF) | [`rapor/proje_raporu.pdf`](rapor/proje_raporu.pdf) |
+| Proje sunumu | [`sunum/proje_sunumu.pptx`](sunum/proje_sunumu.pptx) |
+| Kod sunumu | [`sunum/kod_sunumu.pptx`](sunum/kod_sunumu.pptx) |
+
 ## Kurulum
 
 ```bash
